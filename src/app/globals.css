@@ -1,0 +1,76 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-ink: #0b1220;
+  --color-brand: #1f4fe0;
+  --color-sun: #ffd93b;
+  --color-navy: #0b1b4d;
+  --color-muted: #4a5368;
+  --color-line: #d7dce9;
+  --color-ground: #f7f8fc;
+  --color-surface: #ffffff;
+  --color-tint: #e3e8f7;
+  --color-dots: #c9d1e8;
+  --color-action: #1f4fe0;
+  --color-on-sun: #0b1220;
+  --font-sans: var(--font-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jbmono), ui-monospace, monospace;
+}
+
+/* Dark palette: same token names, new values. Applied when <html> has class "dark". */
+.dark {
+  --color-ink: #e8ecf8;
+  --color-muted: #a3aec8;
+  --color-line: #2a3555;
+  --color-ground: #0a0f1e;
+  --color-surface: #121a30;
+  --color-tint: #1b2644;
+  --color-dots: #1a2340;
+  --color-brand: #7fa0ff;
+  --color-navy: #101f5c;
+}
+
+body {
+  background-color: var(--color-ground);
+  background-image: radial-gradient(#c9d1e8 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+/* Code blocks in blog posts (rehype-pretty-code) */
+figure[data-rehype-pretty-code-figure] {
+  margin: 1.5rem 0;
+}
+figure[data-rehype-pretty-code-figure] pre {
+  background: var(--color-navy);
+  border-radius: 20px;
+  padding: 1.25rem 1.5rem;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+figure[data-rehype-pretty-code-figure] code {
+  background: none;
+  padding: 0;
+}
+.prose :where(code):not(pre code)::before,
+.prose :where(code):not(pre code)::after {
+  content: none;
+}
+.prose :where(code):not(pre code) {
+  background: #e8ecf8;
+  border-radius: 6px;
+  padding: 0.15rem 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
