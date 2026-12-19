@@ -5,6 +5,7 @@ import Footer from "@/components/Footer";
 import ThemeToggle from "@/components/ThemeToggle";
 import { site } from "@/lib/site";
 import "./globals.css";
+import { Analytics } from "@vercel/analytics/next"
 
 const sans = Space_Grotesk({ subsets: ["latin"], variable: "--font-grotesk", weight: ["500", "700"] });
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jbmono", weight: ["400", "500"] });
@@ -32,6 +33,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Footer />
         </div>
         <ThemeToggle />
+        <Analytics/>
       </body>
     </html>
   );
